@@ -137,27 +137,34 @@ const fragmentShader = `
     float displacementPattern = smoothstep(-0.3, 0.3, vDisplacement);
     
     // Mix all patterns for random color distribution
-    float colorMix = noise1 * 0.3;
-    colorMix += noise2 * 0.3;
+    float colorMix = noise1 * 0.25;
+    colorMix += noise2 * 0.25;
     colorMix += noise3 * 0.2;
-    colorMix += (posPattern * 0.5 + 0.5) * 0.1;
-    colorMix += normalPattern * 0.05;
+    colorMix += (posPattern * 0.5 + 0.5) * 0.15;
+    colorMix += normalPattern * 0.1;
     colorMix += displacementPattern * 0.05;
+    
+    // Add more variation with additional noise layers
+    float extraNoise1 = noise(vPosition.xy * 12.0 + time * 0.7);
+    float extraNoise2 = noise(vPosition.yz * 15.0 - time * 0.4);
+    colorMix += (extraNoise1 + extraNoise2) * 0.1;
     
     // Clamp to valid range
     colorMix = clamp(colorMix, 0.0, 1.0);
     
-    // Mix colors based on the combined patterns
+    // Mix colors based on the combined patterns - ONLY color1 and color2
     vec3 color = mix(color1, color2, colorMix);
     
-    // Add metallic reflection
+    // Add metallic reflection using the mixed colors, not white
     float f = fresnel(viewDir, vNormal);
-    color = mix(color, vec3(1.0), f * 0.3);
+    vec3 metallicColor = mix(color1, color2, f * 0.6);
+    color = mix(color, metallicColor, f * 0.4);
     
-    // Create specular highlights
+    // Create specular highlights using the mixed colors
     vec3 lightDir = normalize(vec3(1.0, 1.0, 1.0));
     float spec = pow(max(dot(reflect(-lightDir, vNormal), viewDir), 0.0), 32.0);
-    color += vec3(spec * 0.5);
+    vec3 specularColor = mix(color1, color2, 0.7);
+    color += specularColor * spec * 0.3;
     
     gl_FragColor = vec4(color, 1.0);
     

@@ -43,6 +43,10 @@ export const Scene: React.FC<SceneProps> = ({
         enableRotate={!autoRotate}
         autoRotate={autoRotate}
         autoRotateSpeed={0.5}
+        minPolarAngle={0}
+        maxPolarAngle={Math.PI}
+        minAzimuthAngle={-Infinity}
+        maxAzimuthAngle={Infinity}
       />
     </>
   );
