@@ -15,12 +15,14 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   frequency,
   speed,
   autoRotate,
+  backgroundColor,
   onColor1Change,
   onColor2Change,
   onAmplitudeChange,
   onFrequencyChange,
   onSpeedChange,
   onAutoRotateChange,
+  onBackgroundColorChange,
   onReset
 }) => {
   return (
@@ -53,6 +55,13 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
         <ColorInput
           value={color2}
           onChange={onColor2Change}
+        />
+      </ControlGroup>
+
+      <ControlGroup label="Background Color">
+        <ColorInput
+          value={backgroundColor}
+          onChange={onBackgroundColorChange}
         />
       </ControlGroup>
 

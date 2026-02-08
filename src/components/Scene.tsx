@@ -8,7 +8,8 @@ export const Scene: React.FC<SceneProps> = ({
   amplitude,
   frequency,
   speed,
-  autoRotate
+  autoRotate,
+  backgroundColor
 }) => {
   return (
     <>
@@ -27,7 +28,7 @@ export const Scene: React.FC<SceneProps> = ({
       {/* Background plane */}
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -3, 0]}>
         <planeGeometry args={[10, 10, 1, 1]} />
-        <meshBasicMaterial color="#000000" transparent opacity={0.8} />
+        <meshBasicMaterial color={backgroundColor} transparent opacity={0.8} />
       </mesh>
 
       {/* OrbitControls for mouse/touch rotation */}

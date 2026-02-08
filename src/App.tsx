@@ -12,6 +12,7 @@ const App: React.FC = () => {
   const [frequency, setFrequency] = useState(2.0);
   const [speed, setSpeed] = useState(1.0);
   const [autoRotate, setAutoRotate] = useState(true);
+  const [backgroundColor, setBackgroundColor] = useState('#000000');
 
   const handleReset = () => {
     setColor1('#000000');
@@ -20,13 +21,14 @@ const App: React.FC = () => {
     setFrequency(2.0);
     setSpeed(1.0);
     setAutoRotate(true);
+    setBackgroundColor('#000000');
   };
 
   return (
     <div style={{ 
       width: '100vw', 
       height: '100vh', 
-      background: 'linear-gradient(to bottom, #000000, #1a1a2e)',
+      background: backgroundColor,
       overflow: 'hidden',
       position: 'relative'
     }}>
@@ -46,6 +48,7 @@ const App: React.FC = () => {
           frequency={frequency}
           speed={speed}
           autoRotate={autoRotate}
+          backgroundColor={backgroundColor}
         />
       </Canvas>
 
@@ -56,12 +59,14 @@ const App: React.FC = () => {
         frequency={frequency}
         speed={speed}
         autoRotate={autoRotate}
+        backgroundColor={backgroundColor}
         onColor1Change={setColor1}
         onColor2Change={setColor2}
         onAmplitudeChange={setAmplitude}
         onFrequencyChange={setFrequency}
         onSpeedChange={setSpeed}
         onAutoRotateChange={setAutoRotate}
+        onBackgroundColorChange={setBackgroundColor}
         onReset={handleReset}
       />
 
