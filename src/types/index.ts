@@ -73,3 +73,14 @@ export interface CheckboxProps {
 export interface ResetButtonProps {
   onClick: () => void;
 }
+
+// Share button props
+export interface ShareButtonProps {
+  color1: string;
+  color2: string;
+  amplitude: number;
+  frequency: number;
+  speed: number;
+  autoRotate: boolean;
+  backgroundColor: string;
+}

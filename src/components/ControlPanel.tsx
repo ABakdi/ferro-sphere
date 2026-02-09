@@ -5,7 +5,8 @@ import type {
   ColorInputProps,
   SliderProps,
   CheckboxProps,
-  ResetButtonProps
+  ResetButtonProps,
+  ShareButtonProps
 } from '../types';
 
 export const ControlPanel: React.FC<ControlPanelProps> = ({
@@ -105,6 +106,15 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
       </ControlGroup>
 
       <div style={{ marginTop: '20px', paddingTop: '15px', borderTop: '1px solid rgba(255,255,255,0.2)' }}>
+        <ShareButton 
+          color1={color1}
+          color2={color2}
+          amplitude={amplitude}
+          frequency={frequency}
+          speed={speed}
+          autoRotate={autoRotate}
+          backgroundColor={backgroundColor}
+        />
         <ResetButton onClick={onReset} />
       </div>
     </div>
@@ -187,6 +197,65 @@ const Checkbox: React.FC<CheckboxProps> = ({ checked, onChange, label, descripti
     </div>
   </div>
 );
+
+const ShareButton: React.FC<ShareButtonProps> = ({
+  color1,
+  color2,
+  amplitude,
+  frequency,
+  speed,
+  autoRotate,
+  backgroundColor
+}) => {
+  const [isHovered, setIsHovered] = React.useState(false);
+  const [copied, setCopied] = React.useState(false);
+
+  const handleShare = async () => {
+    const params = new URLSearchParams({
+      color1: color1.replace('#', ''),
+      color2: color2.replace('#', ''),
+      amplitude: amplitude.toString(),
+      frequency: frequency.toString(),
+      speed: speed.toString(),
+      autoRotate: autoRotate.toString(),
+      backgroundColor: backgroundColor.replace('#', '')
+    });
+    
+    const shareUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+    
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy URL:', err);
+    }
+  };
+
+  return (
+    <button
+      onClick={handleShare}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      style={{
+        width: '100%',
+        padding: '8px',
+        marginBottom: '10px',
+        background: copied ? 'rgba(0,255,0,0.3)' : (isHovered ? 'rgba(100,200,255,0.3)' : 'rgba(100,200,255,0.2)'),
+        border: '1px solid rgba(100,200,255,0.3)',
+        color: 'white',
+        borderRadius: '5px',
+        cursor: 'pointer',
+        fontSize: '12px',
+        fontFamily: 'monospace',
+        transition: 'background 0.3s, transform 0.2s',
+        transform: isHovered ? 'translateY(-1px)' : 'translateY(0)'
+      }}
+    >
+      {copied ? '✅ Link Copied!' : '🔗 Share Configuration'}
+    </button>
+  );
+};
 
 const ResetButton: React.FC<ResetButtonProps> = ({ onClick }) => {
   const [isHovered, setIsHovered] = React.useState(false);

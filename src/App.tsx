@@ -6,13 +6,29 @@ import { ControlPanel } from './components/ControlPanel';
 import { InfoPanel } from './components/InfoPanel';
 
 const App: React.FC = () => {
-  const [color1, setColor1] = useState('#000000');
-  const [color2, setColor2] = useState('#ffffff');
-  const [amplitude, setAmplitude] = useState(0.3);
-  const [frequency, setFrequency] = useState(2.0);
-  const [speed, setSpeed] = useState(1.0);
-  const [autoRotate, setAutoRotate] = useState(true);
-  const [backgroundColor, setBackgroundColor] = useState('#000000');
+  // Parse URL parameters on initial load
+  const getInitialState = () => {
+    const params = new URLSearchParams(window.location.search);
+    
+    return {
+      color1: params.get('color1') ? `#${params.get('color1')}` : '#000000',
+      color2: params.get('color2') ? `#${params.get('color2')}` : '#ffffff',
+      amplitude: params.get('amplitude') ? parseFloat(params.get('amplitude')!) : 0.3,
+      frequency: params.get('frequency') ? parseFloat(params.get('frequency')!) : 2.0,
+      speed: params.get('speed') ? parseFloat(params.get('speed')!) : 1.0,
+      autoRotate: params.get('autoRotate') !== null ? params.get('autoRotate') === 'true' : true,
+      backgroundColor: params.get('backgroundColor') ? `#${params.get('backgroundColor')}` : '#000000'
+    };
+  };
+
+  const initialState = getInitialState();
+  const [color1, setColor1] = useState(initialState.color1);
+  const [color2, setColor2] = useState(initialState.color2);
+  const [amplitude, setAmplitude] = useState(initialState.amplitude);
+  const [frequency, setFrequency] = useState(initialState.frequency);
+  const [speed, setSpeed] = useState(initialState.speed);
+  const [autoRotate, setAutoRotate] = useState(initialState.autoRotate);
+  const [backgroundColor, setBackgroundColor] = useState(initialState.backgroundColor);
 
   const handleReset = () => {
     setColor1('#000000');
