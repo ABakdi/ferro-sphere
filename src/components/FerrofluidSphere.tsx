@@ -15,6 +15,7 @@ const vertexShader = `
   
   varying vec3 vNormal;
   varying vec3 vPosition;
+  varying vec3 vOriginalPosition;
   varying float vDisplacement;
   
   // Simplex noise function for organic patterns
@@ -72,6 +73,7 @@ const vertexShader = `
     // Apply displacement along normal
     pos += normal * displacement * amplitude;
     vPosition = pos;
+    vOriginalPosition = position;
     
     gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
   }
@@ -87,6 +89,7 @@ const fragmentShader = `
   
   varying vec3 vNormal;
   varying vec3 vPosition;
+  varying vec3 vOriginalPosition;
   varying float vDisplacement;
   
   // Simple 2D noise function
@@ -116,19 +119,23 @@ const fragmentShader = `
   void main() {
     vec3 viewDir = normalize(-vPosition);
     
-    // Create multiple noise patterns for random color mixing
-    vec2 pos1 = vPosition.xy * 5.0 + time * 0.5;
-    vec2 pos2 = vPosition.yz * 8.0 - time * 0.3;
-    vec2 pos3 = vPosition.xz * 6.0 + time * 0.4;
+    // Create fixed world coordinates that don't change with rotation
+    // We normalize to sphere surface to create consistent patterns
+    vec3 fixedPos = normalize(vOriginalPosition);
+    
+    // Create multiple noise patterns for random color mixing using fixed coordinates
+    vec2 pos1 = fixedPos.xy * 5.0 + time * 0.5;
+    vec2 pos2 = fixedPos.yz * 8.0 - time * 0.3;
+    vec2 pos3 = fixedPos.xz * 6.0 + time * 0.4;
     
     float noise1 = noise(pos1);
     float noise2 = noise(pos2);
     float noise3 = noise(pos3);
     
-    // Create position-based variation
-    float posPattern = sin(vPosition.x * 10.0 + time) * 
-                      cos(vPosition.y * 8.0 + time * 1.2) * 
-                      sin(vPosition.z * 12.0 + time * 0.8);
+    // Create position-based variation using fixed coordinates
+    float posPattern = sin(fixedPos.x * 10.0 + time) * 
+                      cos(fixedPos.y * 8.0 + time * 1.2) * 
+                      sin(fixedPos.z * 12.0 + time * 0.8);
     
     // Create normal-based variation
     float normalPattern = dot(vNormal, vec3(1.0, 1.0, 1.0)) * 0.5 + 0.5;
@@ -144,9 +151,9 @@ const fragmentShader = `
     colorMix += normalPattern * 0.1;
     colorMix += displacementPattern * 0.05;
     
-    // Add more variation with additional noise layers
-    float extraNoise1 = noise(vPosition.xy * 12.0 + time * 0.7);
-    float extraNoise2 = noise(vPosition.yz * 15.0 - time * 0.4);
+    // Add more variation with additional noise layers using fixed coordinates
+    float extraNoise1 = noise(fixedPos.xy * 12.0 + time * 0.7);
+    float extraNoise2 = noise(fixedPos.yz * 15.0 - time * 0.4);
     colorMix += (extraNoise1 + extraNoise2) * 0.1;
     
     // Clamp to valid range

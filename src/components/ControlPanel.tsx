@@ -16,6 +16,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   frequency,
   speed,
   autoRotate,
+  rotationSpeed,
   backgroundColor,
   onColor1Change,
   onColor2Change,
@@ -23,6 +24,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   onFrequencyChange,
   onSpeedChange,
   onAutoRotateChange,
+  onRotationSpeedChange,
   onBackgroundColorChange,
   onReset
 }) => {
@@ -103,6 +105,17 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           label="Auto Rotation"
           description={autoRotate ? '🔄 Sphere rotates automatically' : '🖱️ Use mouse to rotate'}
         />
+        {autoRotate && (
+          <ControlGroup label={`Rotation Speed: ${rotationSpeed.toFixed(1)}x`}>
+            <Slider
+              min={0.1}
+              max={2.0}
+              step={0.1}
+              value={rotationSpeed}
+              onChange={onRotationSpeedChange}
+            />
+          </ControlGroup>
+        )}
       </ControlGroup>
 
       <div style={{ marginTop: '20px', paddingTop: '15px', borderTop: '1px solid rgba(255,255,255,0.2)' }}>
@@ -113,6 +126,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           frequency={frequency}
           speed={speed}
           autoRotate={autoRotate}
+          rotationSpeed={rotationSpeed}
           backgroundColor={backgroundColor}
         />
         <ResetButton onClick={onReset} />
@@ -205,6 +219,7 @@ const ShareButton: React.FC<ShareButtonProps> = ({
   frequency,
   speed,
   autoRotate,
+  rotationSpeed,
   backgroundColor
 }) => {
   const [isHovered, setIsHovered] = React.useState(false);
@@ -218,6 +233,7 @@ const ShareButton: React.FC<ShareButtonProps> = ({
       frequency: frequency.toString(),
       speed: speed.toString(),
       autoRotate: autoRotate.toString(),
+      rotationSpeed: rotationSpeed.toString(),
       backgroundColor: backgroundColor.replace('#', '')
     });
     

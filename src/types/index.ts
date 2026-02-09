@@ -12,6 +12,7 @@ export interface FerrofluidSphereProps {
 // Scene props
 export interface SceneProps extends FerrofluidSphereProps {
   autoRotate: boolean;
+  rotationSpeed: number;
   backgroundColor: string;
 }
 
@@ -23,6 +24,7 @@ export interface ControlPanelProps {
   frequency: number;
   speed: number;
   autoRotate: boolean;
+  rotationSpeed: number;
   backgroundColor: string;
   onColor1Change: (color: string) => void;
   onColor2Change: (color: string) => void;
@@ -30,6 +32,7 @@ export interface ControlPanelProps {
   onFrequencyChange: (value: number) => void;
   onSpeedChange: (value: number) => void;
   onAutoRotateChange: (value: boolean) => void;
+  onRotationSpeedChange: (value: number) => void;
   onBackgroundColorChange: (color: string) => void;
   onReset: () => void;
 }
@@ -82,5 +85,6 @@ export interface ShareButtonProps {
   frequency: number;
   speed: number;
   autoRotate: boolean;
+  rotationSpeed: number;
   backgroundColor: string;
 }

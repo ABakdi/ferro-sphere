@@ -17,6 +17,7 @@ const App: React.FC = () => {
       frequency: params.get('frequency') ? parseFloat(params.get('frequency')!) : 2.0,
       speed: params.get('speed') ? parseFloat(params.get('speed')!) : 1.0,
       autoRotate: params.get('autoRotate') !== null ? params.get('autoRotate') === 'true' : true,
+      rotationSpeed: params.get('rotationSpeed') ? parseFloat(params.get('rotationSpeed')!) : 0.5,
       backgroundColor: params.get('backgroundColor') ? `#${params.get('backgroundColor')}` : '#000000'
     };
   };
@@ -28,6 +29,7 @@ const App: React.FC = () => {
   const [frequency, setFrequency] = useState(initialState.frequency);
   const [speed, setSpeed] = useState(initialState.speed);
   const [autoRotate, setAutoRotate] = useState(initialState.autoRotate);
+  const [rotationSpeed, setRotationSpeed] = useState(initialState.rotationSpeed);
   const [backgroundColor, setBackgroundColor] = useState(initialState.backgroundColor);
 
   const handleReset = () => {
@@ -37,6 +39,7 @@ const App: React.FC = () => {
     setFrequency(2.0);
     setSpeed(1.0);
     setAutoRotate(true);
+    setRotationSpeed(0.5);
     setBackgroundColor('#000000');
   };
 
@@ -64,6 +67,7 @@ const App: React.FC = () => {
           frequency={frequency}
           speed={speed}
           autoRotate={autoRotate}
+          rotationSpeed={rotationSpeed}
           backgroundColor={backgroundColor}
         />
       </Canvas>
@@ -75,6 +79,7 @@ const App: React.FC = () => {
         frequency={frequency}
         speed={speed}
         autoRotate={autoRotate}
+        rotationSpeed={rotationSpeed}
         backgroundColor={backgroundColor}
         onColor1Change={setColor1}
         onColor2Change={setColor2}
@@ -82,6 +87,7 @@ const App: React.FC = () => {
         onFrequencyChange={setFrequency}
         onSpeedChange={setSpeed}
         onAutoRotateChange={setAutoRotate}
+        onRotationSpeedChange={setRotationSpeed}
         onBackgroundColorChange={setBackgroundColor}
         onReset={handleReset}
       />
